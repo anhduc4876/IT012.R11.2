@@ -25,9 +25,9 @@ input:
   li   $v0, 5             # doc chi so AQI
   syscall
   add  $s0, $v0, $zero    # $s0 = chi so AQI
-  slti $t0, $s0, 0        # chi so < 0 ?
+  slti $t0, $s0, 0
   bne  $t0, $zero, bad
-  slti $t0, $s0, 501      # chi so > 500 ?
+  slti $t0, $s0, 501
   beq  $t0, $zero, bad
   add  $a0, $s0, $zero
   jal  aqi_level
@@ -41,13 +41,13 @@ input:
   li   $v0, 4
   la   $a0, dash
   syscall
-  addi $t0, $s1, -1       # muc - 1
-  sll  $t0, $t0, 2        # 4 * (muc - 1)
+  addi $t0, $s1, -1
+  sll  $t0, $t0, 2
   la   $t1, names
   add  $t1, $t1, $t0
-  lw   $a0, 0($t1)        # dia chi chuoi ten muc
+  lw   $a0, 0($t1)
   li   $v0, 4
-  syscall                 # in ten muc
+  syscall
   li   $v0, 4
   la   $a0, nl
   syscall

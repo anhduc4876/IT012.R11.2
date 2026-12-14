@@ -1,6 +1,5 @@
 # Ho ten: Nguyen Van Anh Duc
 # MSSV  : 25520339
-# Buoc 3.3: D = 9 -> aqi[17] = 165 + 15*9 = 300
 # Ma nguon 3 -- bao cao cuoi ngay (du lieu va main)
 .data
 aqi:    .word  62,  58,  55,  52,  50,  57,  78, 112, 135, 128, 104,  92
@@ -63,35 +62,35 @@ main:
   li   $v0, 10
   syscall
 
-# Ma nguon 4 -- cac thu tuc (dat sau Ma nguon 3)
-# day_report: $a0 = dia chi mang aqi, $a1 = so gio, $a2 = dia chi mang cnt
-#   voi moi gio co muc k thi cnt[k-1] tang 1; tra ve $v0 = so gio co muc >= 3
+# day_report: $a0 = dia chi mang aqi, $a1 = so gio,
+#   $a2 = dia chi mang cnt; voi moi gio co muc k thi
+#   cnt[k-1] tang 1; tra ve $v0 = so gio co muc >= 3
 #   thanh ghi su dung: $s0 (aqi), $s1 (n), $s2 (cnt), $s3 (i), $s4 (dem), $t0, $t1
 day_report:
-  addi $sp, $sp, -24      # khung 6 tu
+  addi $sp, $sp, -24
   sw   $ra, 20($sp)
   sw   $s0, 16($sp)
   sw   $s1, 12($sp)
   sw   $s2, 8($sp)
   sw   $s3, 4($sp)
   sw   $s4, 0($sp)
-  add  $s0, $a0, $zero    # dia chi aqi
-  add  $s1, $a1, $zero    # so gio
-  add  $s2, $a2, $zero    # dia chi cnt
-  li   $s3, 0             # i = 0
-  li   $s4, 0             # dem = 0
+  add  $s0, $a0, $zero
+  add  $s1, $a1, $zero
+  add  $s2, $a2, $zero
+  li   $s3, 0
+  li   $s4, 0
 dr_loop:
   beq  $s3, $s1, dr_done
   sll  $t0, $s3, 2
   add  $t0, $s0, $t0
-  lw   $a0, 0($t0)        # aqi[i]
+  lw   $a0, 0($t0)
   jal  aqi_level
-  addi $t0, $v0, -1       # muc - 1
+  addi $t0, $v0, -1
   sll  $t0, $t0, 2
   add  $t0, $s2, $t0
   lw   $t1, 0($t0)
   addi $t1, $t1, 1
-  sw   $t1, 0($t0)        # cnt[muc-1]++
+  sw   $t1, 0($t0)
   slti $t0, $v0, 3
   bne  $t0, $zero, dr_next
   addi $s4, $s4, 1
@@ -132,18 +131,19 @@ al_done:
   jr   $ra
 
 # max_hour: $a0 = dia chi mang, $a1 = so phan tu (>= 1)
-#   tra ve $v0 = gia tri lon nhat, $v1 = chi so cua no (nho nhat neu bang nhau)
+#   tra ve $v0 = gia tri lon nhat, $v1 = chi so cua no
+#   (neu co nhieu gia tri bang nhau, lay chi so nho nhat)
 #   thanh ghi su dung: $t0 (i), $t1 (dia chi), $t2 (a[i]), $t3 (so sanh)
 max_hour:
-  lw   $v0, 0($a0)        # max = a[0]
+  lw   $v0, 0($a0)
   li   $v1, 0
-  li   $t0, 1             # i = 1
+  li   $t0, 1
 mh_loop:
   beq  $t0, $a1, mh_done
   sll  $t1, $t0, 2
   add  $t1, $a0, $t1
-  lw   $t2, 0($t1)        # a[i]
-  slt  $t3, $v0, $t2      # max < a[i] ?
+  lw   $t2, 0($t1)
+  slt  $t3, $v0, $t2
   beq  $t3, $zero, mh_next
   add  $v0, $t2, $zero
   add  $v1, $t0, $zero

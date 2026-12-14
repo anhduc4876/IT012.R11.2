@@ -16,14 +16,14 @@ main:
   add  $a0, $v0, $zero
   add  $a1, $v1, $zero
   jal  print_max
-  la   $a0, aqi           # lan goi 2: 8 gio dau ngay
+  la   $a0, aqi
   li   $a1, 8
   jal  max_hour
   add  $a0, $v0, $zero
   add  $a1, $v1, $zero
   jal  print_max
-  la   $a0, aqi           # lan goi 3: 12 gio cuoi ngay
-  addi $a0, $a0, 48       # &aqi[12]
+  la   $a0, aqi
+  addi $a0, $a0, 48
   li   $a1, 12
   jal  max_hour
   add  $a0, $v0, $zero
@@ -33,18 +33,19 @@ main:
   syscall
 
 # max_hour: $a0 = dia chi mang, $a1 = so phan tu (>= 1)
-#   tra ve $v0 = gia tri lon nhat, $v1 = chi so cua no (nho nhat neu bang nhau)
+#   tra ve $v0 = gia tri lon nhat, $v1 = chi so cua no
+#   (neu co nhieu gia tri bang nhau, lay chi so nho nhat)
 #   thanh ghi su dung: $t0 (i), $t1 (dia chi), $t2 (a[i]), $t3 (so sanh)
 max_hour:
-  lw   $v0, 0($a0)        # max = a[0]
+  lw   $v0, 0($a0)
   li   $v1, 0
-  li   $t0, 1             # i = 1
+  li   $t0, 1
 mh_loop:
   beq  $t0, $a1, mh_done
   sll  $t1, $t0, 2
   add  $t1, $a0, $t1
-  lw   $t2, 0($t1)        # a[i]
-  slt  $t3, $v0, $t2      # max < a[i] ?
+  lw   $t2, 0($t1)
+  slt  $t3, $v0, $t2
   beq  $t3, $zero, mh_next
   add  $v0, $t2, $zero
   add  $v1, $t0, $zero
